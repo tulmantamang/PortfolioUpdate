@@ -1,23 +1,21 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { FiGithub, FiStar, FiGitBranch, FiCode, FiExternalLink } from 'react-icons/fi';
-import Loader from '../Shared/Loader';
-
+import { Star, GitFork, Code2, ExternalLink } from 'lucide-react';
+import { FiGithub } from 'react-icons/fi';
 import { PERSONAL_INFO } from '../../config/personal';
+import { MotionReveal, MotionCard } from '../Shared/MotionReveal';
 
-// !! UPDATE THIS in config/personal.ts !!
 const GITHUB_USERNAME = PERSONAL_INFO.githubUsername;
 
 const LANG_COLORS: Record<string, string> = {
-  JavaScript: '#f7df1e',
-  TypeScript: '#3178c6',
-  Python: '#3572a5',
-  HTML: '#e34c26',
-  CSS: '#563d7c',
-  Shell: '#89e051',
+  JavaScript: '#facc15',
+  TypeScript: '#38BDF8',
+  Python: '#3b82f6',
+  HTML: '#f97316',
+  CSS: '#a78bfa',
+  Shell: '#10B981',
 };
-const DEFAULT_COLOR = '#10b981';
 
 interface Repo {
   id: number;
@@ -43,7 +41,7 @@ export default function GitHubSection() {
         return res.json();
       })
       .then((data: Repo[]) => {
-        setRepos(data);
+        setRepos(Array.isArray(data) ? data : []);
         setLoading(false);
       })
       .catch(() => {
@@ -54,125 +52,108 @@ export default function GitHubSection() {
 
   return (
     <section id="github" className="section-container">
-      {/* Header */}
-      <div className="text-center mb-10">
-        <div className="section-tag mx-auto w-fit">Open Source</div>
-        <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">
-          Code I&apos;ve{' '}
-          <span className="gradient-text">Open Sourced</span>
-        </h2>
-        <p className="text-slate-400 max-w-xl mx-auto">
-          My latest repositories on GitHub — feel free to explore, star, and
-          fork anything useful.
-        </p>
-      </div>
-
-      {/* GitHub profile banner */}
-      <a
-        href={`https://github.com/${GITHUB_USERNAME}`}
-        target="_blank"
-        rel="noreferrer"
-        className="glass-card flex items-center gap-4 p-4 mb-6 border border-white/[0.08] hover:border-emerald-500/30 transition-all group"
-      >
-        <FiGithub size={28} className="text-slate-300 group-hover:text-white transition-colors flex-shrink-0" />
-        <div className="flex-1 min-w-0">
-          <div className="text-white font-semibold text-sm">github.com/{GITHUB_USERNAME}</div>
-          <div className="text-slate-500 text-xs mt-0.5">
-            View my full profile, contribution graph and starred repos
-          </div>
+      <MotionReveal className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <div className="section-tag">GitHub</div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-100">
+            Code &amp; <span className="gradient-text">Repositories</span>
+          </h2>
         </div>
-        <FiExternalLink size={16} className="text-slate-500 group-hover:text-emerald-400 transition-colors flex-shrink-0" />
-      </a>
+        <a
+          href={PERSONAL_INFO.github}
+          target="_blank"
+          rel="noreferrer"
+          id="github-profile-cta"
+          className="btn-ghost w-fit"
+        >
+          <FiGithub className="w-4 h-4" />
+          github.com/{GITHUB_USERNAME}
+          <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+        </a>
+      </MotionReveal>
 
-      {/* Loading skeleton */}
-      {loading && <Loader count={6} variant="card" />}
+      {loading && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div
+              key={i}
+              className="bento-card p-5 h-32 animate-pulse flex flex-col justify-between"
+            >
+              <div className="h-4 w-2/3 rounded bg-zinc-800" />
+              <div className="h-3 w-full rounded bg-zinc-800/70" />
+              <div className="h-3 w-1/3 rounded bg-zinc-800/60" />
+            </div>
+          ))}
+        </div>
+      )}
 
-      {/* Error state */}
       {error && !loading && (
-        <div className="glass-card p-8 text-center border border-red-500/10">
-          <FiGithub size={36} className="mx-auto mb-4 text-slate-600" />
-          <p className="text-slate-400 text-sm">
-            Couldn&apos;t load repos from GitHub API.{' '}
+        <div className="bento-card p-8 text-center">
+          <FiGithub className="w-8 h-8 mx-auto mb-3 text-zinc-600" />
+          <p className="text-zinc-400 text-sm">
+            Couldn&apos;t load repositories right now.{' '}
             <a
-              href={`https://github.com/${GITHUB_USERNAME}`}
+              href={PERSONAL_INFO.github}
               target="_blank"
               rel="noreferrer"
-              className="text-emerald-400 hover:underline"
+              className="text-[#38BDF8] hover:underline"
             >
-              Visit my GitHub directly →
+              Visit github.com/{GITHUB_USERNAME} →
             </a>
           </p>
         </div>
       )}
 
-      {/* Repo cards */}
       {!loading && !error && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {repos.map((repo) => (
-            <a
-              key={repo.id}
-              href={repo.html_url}
-              target="_blank"
-              rel="noreferrer"
-              className="glass-card p-5 group flex flex-col gap-3 hover:border-emerald-500/30 hover:-translate-y-0.5"
-            >
-              {/* Repo name */}
-              <div className="flex items-start gap-2">
-                <FiCode
-                  size={14}
-                  className="text-emerald-400 flex-shrink-0 mt-0.5"
-                />
-                <h3 className="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors truncate leading-tight">
-                  {repo.name}
-                </h3>
-              </div>
-
-              {/* Description */}
-              <p className="text-slate-400 text-xs leading-relaxed line-clamp-2 flex-1 min-h-[2rem]">
-                {repo.description || 'No description provided.'}
-              </p>
-
-              {/* Stats */}
-              <div className="flex items-center gap-4 text-[11px] text-slate-500">
-                {repo.language && (
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                      style={{
-                        background:
-                          LANG_COLORS[repo.language] ?? DEFAULT_COLOR,
-                      }}
-                    />
-                    <span>{repo.language}</span>
+          {repos.map((repo, idx) => (
+            <MotionCard key={repo.id} delay={idx * 0.05}>
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noreferrer"
+                className="bento-card p-5 h-full flex flex-col gap-3 group"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Code2 className="w-4 h-4 text-[#38BDF8] flex-shrink-0" />
+                    <h3 className="font-mono text-sm font-semibold text-zinc-100 group-hover:text-[#38BDF8] transition-colors truncate">
+                      {repo.name}
+                    </h3>
                   </div>
-                )}
-                <div className="flex items-center gap-1">
-                  <FiStar size={11} />
-                  <span>{repo.stargazers_count}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-zinc-600 group-hover:text-zinc-300 transition-colors flex-shrink-0" />
                 </div>
-                <div className="flex items-center gap-1">
-                  <FiGitBranch size={11} />
-                  <span>{repo.forks_count}</span>
+
+                <p className="text-zinc-400 text-xs leading-relaxed line-clamp-2 flex-1 min-h-[2rem]">
+                  {repo.description || 'No description provided.'}
+                </p>
+
+                <div className="flex items-center gap-4 font-mono text-[11px] text-zinc-500 pt-2 border-t border-[#222227]">
+                  {repo.language && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        className="w-2 h-2 rounded-full"
+                        style={{
+                          background: LANG_COLORS[repo.language] ?? '#10B981',
+                        }}
+                      />
+                      {repo.language}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1">
+                    <Star className="w-3 h-3" />
+                    {repo.stargazers_count}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <GitFork className="w-3 h-3" />
+                    {repo.forks_count}
+                  </span>
                 </div>
-              </div>
-            </a>
+              </a>
+            </MotionCard>
           ))}
         </div>
       )}
-
-      {/* CTA button */}
-      <div className="text-center mt-8">
-        <a
-          href={`https://github.com/${GITHUB_USERNAME}`}
-          target="_blank"
-          rel="noreferrer"
-          id="github-profile-cta"
-          className="btn-primary inline-flex"
-        >
-          <FiGithub size={16} />
-          View Full GitHub Profile
-        </a>
-      </div>
     </section>
   );
 }

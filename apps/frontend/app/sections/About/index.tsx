@@ -1,116 +1,111 @@
+'use client';
+
 import React from 'react';
-import { FiMapPin, FiBook, FiCode, FiUsers } from 'react-icons/fi';
+import { MapPin, BookOpen, CheckCircle2, Briefcase, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../../config/personal';
+import { MotionReveal, MotionCard } from '../Shared/MotionReveal';
 
-
-const STATS = [
-  { label: 'Projects Built', value: '4+', icon: FiCode },
-  { label: 'Technologies', value: '10+', icon: FiBook },
-  { label: 'Experience (mo.)', value: '12+', icon: FiUsers },
-  { label: 'Based In', value: PERSONAL_INFO.location, icon: FiMapPin },
+const HIGHLIGHTS = [
+  {
+    label: 'Primary Focus',
+    value: 'Manual, API & Playwright',
+    Icon: CheckCircle2,
+    accent: 'text-[#10B981]',
+  },
+  {
+    label: 'QA Internships',
+    value: 'Silicon Hub · Frontbooth',
+    Icon: Briefcase,
+    accent: 'text-[#38BDF8]',
+  },
+  {
+    label: 'Education',
+    value: 'BCA @ Tribhuvan Univ.',
+    Icon: BookOpen,
+    accent: 'text-zinc-200',
+  },
+  {
+    label: 'Based In',
+    value: PERSONAL_INFO.location,
+    Icon: MapPin,
+    accent: 'text-[#38BDF8]',
+  },
 ];
-
 
 export default function AboutSection() {
   return (
     <section id="about" className="section-container">
-      <div className="flex flex-col lg:flex-row gap-12 xl:gap-16 items-center">
-        {/* ── Photo / visual ─────────────────────────────────────────── */}
-        <div className="flex justify-center lg:w-2/5">
-          <div className="relative">
-            {/* Avatar photo */}
-            <div
-              className="w-60 h-60 sm:w-72 sm:h-72 rounded-2xl overflow-hidden glass-card border-emerald-500/20 relative"
-              style={{
-                boxShadow:
-                  '0 0 0 1px rgba(16,185,129,0.15), 0 20px 50px rgba(0,0,0,0.4)',
-              }}
-            >
-              <img 
-                src="/profile.jpg" 
-                alt="Tulman Tamang" 
-                className="w-full h-full object-cover bg-slate-800"
-              />
-            </div>
-
-            {/* Floating code badge */}
-            <div className="absolute -bottom-3 -right-4 glass-card px-3 py-2 rounded-xl border border-emerald-500/25 shadow-lg">
-              <span className="text-emerald-400 text-sm font-mono">
-                {'<developer />'}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Content ────────────────────────────────────────────────── */}
-        <div className="lg:w-3/5 space-y-6">
-          <div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        {/* Bio Card */}
+        <MotionReveal className="bento-card lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="space-y-4">
             <div className="section-tag">About Me</div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-1 mb-4 leading-tight">
-              Turning Ideas Into{' '}
-              <span className="gradient-text">Real Products</span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-100 leading-tight">
+              Focused on{' '}
+              <span className="gradient-text">Software Quality</span>
             </h2>
 
-            <div className="space-y-3 text-slate-400 leading-relaxed">
+            <div className="space-y-3 text-zinc-400 text-sm sm:text-base leading-relaxed">
               <p>
-                I&apos;m <span className="text-white font-medium">Tulman Tamang</span>,
+                I&apos;m <span className="text-zinc-100 font-medium">Tulman Tamang</span>,
                 a BCA student at{' '}
-                <span className="text-slate-200">Tribhuvan University, Nepal</span>{' '}
-                with a genuine passion for building complete, production-quality
-                web applications — not just tutorials and demos.
+                <span className="text-zinc-200">Reliance College, Tribhuvan University</span>{' '}
+                with hands-on QA internship experience in manual testing, API
+                testing with Postman, and UI automation with Playwright.
               </p>
               <p>
-                My stack of choice is MERN: React on the frontend for fast,
-                interactive UIs; Node.js + Express on the backend for clean
-                REST APIs; MongoDB for flexible, document-based data. I care
-                about code quality, clean architecture, and shipping things
-                that actually work.
+                During my QA internship at Silicon Hub, I tested SaaS portal
+                modules end to end—writing test cases, running functional,
+                regression, UI, exploratory, negative, and edge-case checks, and
+                logging clear defects with severity and priority. I also completed
+                a QA internship in fintech at Frontbooth.
               </p>
               <p>
-                Currently seeking my first{' '}
-                <span className="text-emerald-400 font-medium">
-                  internship opportunity
-                </span>{' '}
-                — ready to contribute from day one, learn fast, and grow with a
-                team.
+                My <span className="text-zinc-200">MERN development background</span>{' '}
+                is a supporting strength: understanding how React UIs, Express
+                APIs, and databases work together helps me think deeper about
+                edge cases and root causes.
               </p>
             </div>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="glass-card p-4 text-center group hover:border-emerald-500/30"
-              >
-                <stat.icon
-                  size={18}
-                  className="text-emerald-400 mx-auto mb-2 group-hover:scale-110 transition-transform"
-                />
-                <div className="text-lg font-bold text-white">{stat.value}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5 leading-tight">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 pt-2">
             <a
               href={PERSONAL_INFO.resumeUrl}
               download
-
               id="about-download-resume"
               className="btn-primary"
             >
+              <Download className="w-4 h-4" />
               Download Resume
             </a>
             <a href="#contact" id="about-contact" className="btn-ghost">
               Let&apos;s Talk
             </a>
           </div>
+        </MotionReveal>
+
+        {/* Factual Highlight Tiles (2x2 Bento) */}
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {HIGHLIGHTS.map((item, idx) => (
+            <MotionCard
+              key={item.label}
+              delay={idx * 0.06}
+              className="bento-card p-5 flex flex-col justify-between gap-4"
+            >
+              <div className="w-9 h-9 rounded-xl bg-[#0D0D10] border border-[#222227] flex items-center justify-center">
+                <item.Icon className={`w-4 h-4 ${item.accent}`} />
+              </div>
+              <div className="space-y-1">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  {item.label}
+                </div>
+                <div className="text-base font-semibold text-zinc-100 leading-snug">
+                  {item.value}
+                </div>
+              </div>
+            </MotionCard>
+          ))}
         </div>
       </div>
     </section>

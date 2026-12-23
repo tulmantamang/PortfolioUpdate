@@ -1,16 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FiSend, FiMail, FiMapPin, FiLinkedin, FiGithub, FiCheckCircle, FiYoutube,
-} from 'react-icons/fi';
+  Send,
+  Mail,
+  MapPin,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+} from 'lucide-react';
+import { FiGithub, FiLinkedin, FiYoutube } from 'react-icons/fi';
 import { api } from '../../lib/api';
 import { PERSONAL_INFO } from '../../config/personal';
-
+import { MotionReveal } from '../Shared/MotionReveal';
 
 type FormData = { name: string; email: string; message: string };
 type Status = 'idle' | 'loading' | 'success' | 'error' | 'invalid-email';
-
 
 export default function ContactSection() {
   const [form, setForm] = useState<FormData>({
@@ -27,20 +33,16 @@ export default function ContactSection() {
     if (status === 'invalid-email' || status === 'error') setStatus('idle');
   };
 
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Basic validation
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
 
-    // Email format validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(form.email)) {
       setStatus('invalid-email');
       return;
     }
-
 
     setStatus('loading');
 
@@ -55,129 +57,115 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="section-container">
-      {/* Header */}
-      <div className="text-center mb-10">
-        <div className="section-tag mx-auto w-fit">Contact</div>
-        <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">
-          Let&apos;s Work{' '}
-          <span className="gradient-text">Together</span>
-        </h2>
-        <p className="text-slate-400 max-w-lg mx-auto">
-          Have an internship opportunity, a project idea, or just want to say
-          hello? My inbox is always open.
+      <MotionReveal className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <div className="section-tag">Contact</div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-100">
+            Let&apos;s <span className="gradient-text">Connect</span>
+          </h2>
+        </div>
+        <p className="text-zinc-400 text-sm max-w-sm">
+          Hiring for a Junior QA role or QA internship, or want to connect? My
+          inbox is always open.
         </p>
-      </div>
+      </MotionReveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-7">
-        {/* ── Left: Contact info ───────────────────────────────────── */}
-        <div className="lg:col-span-2 space-y-4">
-          {/* Info card */}
-          <div className="glass-card p-5 border border-emerald-500/15 space-y-5">
-            <h3 className="text-white font-semibold">Get In Touch</h3>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        {/* Left: Info & Availability Bento */}
+        <MotionReveal className="lg:col-span-5 flex flex-col gap-4">
+          <div className="bento-card p-6 space-y-5 flex-1">
+            <h3 className="text-base font-semibold text-zinc-100">
+              Get In Touch
+            </h3>
 
-            {/* Email */}
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0">
-                <FiMail size={15} className="text-emerald-400" />
-              </div>
-              <div>
-                <div className="text-[10px] text-slate-600 uppercase tracking-wider mb-0.5">
-                  Email
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[#0D0D10] border border-[#222227] flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-4 h-4 text-[#38BDF8]" />
                 </div>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="text-slate-300 text-sm hover:text-emerald-400 transition-colors"
-                >
-                  {PERSONAL_INFO.email}
-                </a>
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-0.5">
+                    Email
+                  </div>
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="text-zinc-200 text-sm hover:text-[#38BDF8] transition-colors break-all"
+                  >
+                    {PERSONAL_INFO.email}
+                  </a>
+                </div>
+              </div>
 
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[#0D0D10] border border-[#222227] flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-4 h-4 text-[#10B981]" />
+                </div>
+                <div>
+                  <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-0.5">
+                    Location
+                  </div>
+                  <span className="text-zinc-200 text-sm">
+                    {PERSONAL_INFO.location}
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Location */}
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center flex-shrink-0">
-                <FiMapPin size={15} className="text-violet-400" />
-              </div>
-              <div>
-                <div className="text-[10px] text-slate-600 uppercase tracking-wider mb-0.5">
-                  Location
-                </div>
-                <span className="text-slate-300 text-sm">
-                  {PERSONAL_INFO.location}
-                </span>
-
-              </div>
-            </div>
-
-            {/* Social links */}
-            <div className="border-t border-white/[0.06] pt-4">
-              <div className="text-[10px] text-slate-600 uppercase tracking-wider mb-3">
+            <div className="border-t border-[#222227] pt-4">
+              <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-3">
                 Socials
               </div>
               <div className="flex flex-wrap gap-2">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg glass-card border-white/10 text-slate-400 hover:text-white hover:border-white/20 text-sm transition-all"
-                >
-                  <FiGithub size={14} />
-                  GitHub
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg glass-card border-white/10 text-slate-400 hover:text-blue-400 hover:border-blue-500/30 text-sm transition-all"
-                >
-                  <FiLinkedin size={14} />
-                  LinkedIn
-                </a>
-                <a
-                  href={PERSONAL_INFO.youtube}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg glass-card border-white/10 text-slate-400 hover:text-red-500 hover:border-red-500/30 text-sm transition-all"
-                >
-                  <FiYoutube size={14} />
-                  YouTube
-                </a>
+                {[
+                  { label: 'GitHub', href: PERSONAL_INFO.github, Icon: FiGithub },
+                  { label: 'LinkedIn', href: PERSONAL_INFO.linkedin, Icon: FiLinkedin },
+                  { label: 'YouTube', href: PERSONAL_INFO.youtube, Icon: FiYoutube },
+                ].map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0D0D10] border border-[#222227] text-zinc-400 hover:text-zinc-100 hover:border-[#38BDF8]/40 text-xs font-mono transition-colors"
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {label}
+                  </a>
+                ))}
               </div>
-
             </div>
           </div>
 
-          {/* Availability card */}
-          <div className="glass-card p-4 border border-emerald-500/20 bg-emerald-500/[0.04]">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="availability-dot" />
-              <span className="text-emerald-400 font-semibold text-sm">
+          <div className="bento-card bento-card-emerald p-5 space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="availability-dot" />
+              <span className="font-mono text-xs text-[#34D399] font-medium">
                 Currently Available
               </span>
             </div>
-            <p className="text-slate-400 text-xs leading-relaxed">
-              Open for internship opportunities, part-time remote work, and
-              freelance web projects — globally &amp; in Nepal.
+            <p className="text-zinc-400 text-xs leading-relaxed">
+              Open to Junior QA roles and QA internships — ready to contribute
+              with manual testing, API testing, and Playwright automation.
             </p>
           </div>
-        </div>
+        </MotionReveal>
 
-        {/* ── Right: Form ──────────────────────────────────────────── */}
-        <div className="lg:col-span-3">
+        {/* Right: Glassmorphic Contact Form */}
+        <MotionReveal delay={0.1} className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="glass-card p-6 space-y-4 border border-white/[0.08]"
+            className="bento-card p-6 sm:p-7 space-y-4 h-full flex flex-col"
             noValidate
           >
-            <h3 className="text-white font-semibold mb-1">Send a Message</h3>
+            <h3 className="text-base font-semibold text-zinc-100">
+              Send a Message
+            </h3>
 
-            {/* Name + Email row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-[11px] text-slate-500 uppercase tracking-wider mb-1.5"
+                  className="block font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-1.5"
                 >
                   Your Name *
                 </label>
@@ -187,7 +175,7 @@ export default function ContactSection() {
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  placeholder="Tulman Tamang"
+                  placeholder="Your name"
                   required
                   className="form-input"
                 />
@@ -195,7 +183,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-[11px] text-slate-500 uppercase tracking-wider mb-1.5"
+                  className="block font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-1.5"
                 >
                   Email Address *
                 </label>
@@ -212,11 +200,10 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Message */}
-            <div>
+            <div className="flex-1 flex flex-col">
               <label
                 htmlFor="contact-message"
-                className="block text-[11px] text-slate-500 uppercase tracking-wider mb-1.5"
+                className="block font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-1.5"
               >
                 Message *
               </label>
@@ -225,73 +212,88 @@ export default function ContactSection() {
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                placeholder="Tell me about your project, opportunity, or just say hello..."
+                placeholder="Tell me about the QA role, internship, or just say hello..."
                 required
                 rows={5}
-                className="form-input resize-none"
+                className="form-input resize-none flex-1"
               />
             </div>
 
-            {/* Submit button */}
-            <button
+            <motion.button
               type="submit"
               id="contact-submit"
+              whileTap={{ scale: 0.985 }}
               disabled={status === 'loading' || status === 'success'}
               className="btn-primary w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {status === 'loading' ? (
                 <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                   Sending...
                 </span>
               ) : status === 'success' ? (
                 <span className="flex items-center gap-2">
-                  <FiCheckCircle size={16} />
+                  <CheckCircle2 className="w-4 h-4" />
                   Message Sent!
                 </span>
               ) : (
                 <span className="flex items-center gap-2">
-                  <FiSend size={15} />
+                  <Send className="w-4 h-4" />
                   Send Message
                 </span>
               )}
-            </button>
+            </motion.button>
 
-            {/* Feedback messages */}
-            {status === 'success' && (
-              <div
-                role="status"
-                className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm"
-              >
-                ✅ Thank you! I&apos;ll get back to you within 24 hours.
-              </div>
-            )}
-            {status === 'invalid-email' && (
-              <div
-                role="alert"
-                className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm"
-              >
-                ⚠️ Please enter a valid email address so I can reply to you.
-              </div>
-            )}
-            {status === 'error' && (
-
-              <div
-                role="alert"
-                className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm"
-              >
-                ❌ Failed to send. Please email me directly:{' '}
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="underline hover:text-red-300"
+            <AnimatePresence mode="wait">
+              {status === 'success' && (
+                <motion.div
+                  key="success"
+                  role="status"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center gap-2 p-3 rounded-xl bg-[#10B981]/10 border border-[#10B981]/25 text-[#34D399] text-sm"
                 >
-                  {PERSONAL_INFO.email}
-                </a>
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                  Thank you! Your message has been sent.
+                </motion.div>
+              )}
 
-              </div>
-            )}
+              {status === 'invalid-email' && (
+                <motion.div
+                  key="invalid"
+                  role="alert"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center gap-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-sm"
+                >
+                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  Please enter a valid email address so I can reply to you.
+                </motion.div>
+              )}
+
+              {status === 'error' && (
+                <motion.div
+                  key="error"
+                  role="alert"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-sm"
+                >
+                  Failed to send. Please email me directly:{' '}
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="underline hover:text-red-200"
+                  >
+                    {PERSONAL_INFO.email}
+                  </a>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </form>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

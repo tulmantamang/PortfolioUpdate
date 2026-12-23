@@ -1,8 +1,10 @@
 import React from 'react';
 import HeroSection from './sections/Hero/HeroContent';
 import AboutSection from './sections/About';
+import ExperienceSection from './sections/Experience';
 import SkillsSection from './sections/Skills';
 import ProjectsSection from './sections/Projects';
+import EducationSection from './sections/Education';
 import GitHubSection from './sections/GitHub';
 import ContactSection from './sections/Contact';
 
@@ -12,13 +14,18 @@ import ContactSection from './sections/Contact';
  */
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#0a0f1e] bg-grid pb-24 md:pb-0 lg:snap-y lg:snap-mandatory">
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <GitHubSection />
-      <ContactSection />
+    <main className="min-h-screen bg-[#09090B] ambient-canvas relative overflow-x-clip">
+      <div className="ambient-aurora" aria-hidden="true" />
+      <div className="relative z-10">
+        <HeroSection />
+        <AboutSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <EducationSection />
+        <GitHubSection />
+        <ContactSection />
+      </div>
     </main>
   );
 }

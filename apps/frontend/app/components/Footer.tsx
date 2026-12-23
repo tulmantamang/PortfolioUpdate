@@ -1,70 +1,58 @@
 import React from 'react';
-import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiYoutube } from 'react-icons/fi';
+import { ArrowUpRight } from 'lucide-react';
+import { FiGithub, FiLinkedin, FiYoutube, FiMail } from 'react-icons/fi';
 import { PERSONAL_INFO } from '../config/personal';
 
-
-const QUICK_LINKS = ['About', 'Skills', 'Projects', 'GitHub', 'Contact'];
-
-const SOCIAL_LINKS = [
-  {
-    label: 'GitHub',
-    href: PERSONAL_INFO.github,
-    icon: FiGithub,
-    hoverColor: 'hover:text-white',
-  },
-  {
-    label: 'LinkedIn',
-    href: PERSONAL_INFO.linkedin,
-    icon: FiLinkedin,
-    hoverColor: 'hover:text-blue-400',
-  },
-  {
-    label: 'YouTube',
-    href: PERSONAL_INFO.youtube,
-    icon: FiYoutube,
-    hoverColor: 'hover:text-red-500',
-  },
-  {
-    label: 'Email',
-    href: `mailto:${PERSONAL_INFO.email}`,
-    icon: FiMail,
-    hoverColor: 'hover:text-emerald-400',
-  },
+const QUICK_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'QA Skills', href: '#skills' },
+  { label: 'Dev Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
+  { label: 'GitHub', href: '#github' },
+  { label: 'Contact', href: '#contact' },
 ];
 
+const SOCIAL_LINKS = [
+  { label: 'GitHub', href: PERSONAL_INFO.github, Icon: FiGithub },
+  { label: 'LinkedIn', href: PERSONAL_INFO.linkedin, Icon: FiLinkedin },
+  { label: 'YouTube', href: PERSONAL_INFO.youtube, Icon: FiYoutube },
+  { label: 'Email', href: `mailto:${PERSONAL_INFO.email}`, Icon: FiMail },
+];
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.07] bg-[#0a0f1e]">
-      <div className="max-w-6xl mx-auto px-6 py-14">
+    <footer className="border-t border-[#222227] bg-[#09090B]">
+      <div className="max-w-[74rem] mx-auto px-5 sm:px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 mb-10">
           {/* Brand */}
-          <div className="sm:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-sm font-bold text-white">
-                T
+          <div className="space-y-4">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-full bg-zinc-100 text-[#09090B] flex items-center justify-center text-xs font-bold">
+                TT
               </span>
-              <span className="text-white font-bold">{PERSONAL_INFO.name}</span>
-
+              <span className="text-zinc-100 font-bold tracking-[-0.02em]">
+                {PERSONAL_INFO.name}
+              </span>
             </div>
-            <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-              BCA Student & Creative Developer from Nepal, building modern
-              web applications that solve real-world problems.
+            <p className="text-zinc-400 text-sm leading-relaxed max-w-xs">
+              Aspiring QA Engineer &amp; BCA student from Nepal with QA
+              internship experience in manual testing, API testing, and
+              Playwright automation.
             </p>
-
-            <div className="flex items-center gap-3 mt-5">
-              {SOCIAL_LINKS.map((s) => (
+            <div className="flex items-center gap-2">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith('http') ? '_blank' : undefined}
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className={`w-9 h-9 rounded-lg glass-card flex items-center justify-center text-slate-400 ${s.hoverColor} transition-colors`}
+                  key={label}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                  aria-label={label}
+                  className="w-9 h-9 rounded-xl bg-[#111114] border border-[#222227] flex items-center justify-center text-zinc-400 hover:text-[#38BDF8] hover:border-[#38BDF8]/40 transition-colors"
                 >
-                  <s.icon size={16} />
+                  <Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
@@ -72,21 +60,18 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="text-slate-200 font-semibold text-sm uppercase tracking-wider mb-4">
-              Quick Links
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-4">
+              Sections
             </h4>
-            <ul className="space-y-2.5">
-              {QUICK_LINKS.map((label) => (
-                <li key={label}>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+              {QUICK_LINKS.map((link) => (
+                <li key={link.label}>
                   <a
-                    href={`#${label.toLowerCase()}`}
-                    className="text-slate-400 hover:text-emerald-400 text-sm transition-colors flex items-center gap-1 group"
+                    href={link.href}
+                    className="text-zinc-400 hover:text-[#38BDF8] text-sm transition-colors inline-flex items-center gap-1 group"
                   >
-                    <span>{label}</span>
-                    <FiArrowUpRight
-                      size={12}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity"
-                    />
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </a>
                 </li>
               ))}
@@ -94,49 +79,39 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h4 className="text-slate-200 font-semibold text-sm uppercase tracking-wider mb-4">
+          <div className="space-y-3">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-4">
               Get In Touch
             </h4>
-            <div className="space-y-3">
-              <div>
-                <div className="text-xs text-slate-600 uppercase tracking-wider mb-1">
-                  Email
-                </div>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="text-slate-400 hover:text-emerald-400 text-sm transition-colors"
-                >
-                  {PERSONAL_INFO.email}
-                </a>
-
+            <div>
+              <div className="font-mono text-[10px] text-zinc-600 uppercase tracking-wider mb-0.5">
+                Email
               </div>
-              <div>
-                <div className="text-xs text-slate-600 uppercase tracking-wider mb-1">
-                  Location
-                </div>
-                <span className="text-slate-400 text-sm">
-                  {PERSONAL_INFO.location}
-                </span>
-
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="text-zinc-300 hover:text-[#38BDF8] text-sm transition-colors break-all"
+              >
+                {PERSONAL_INFO.email}
+              </a>
+            </div>
+            <div>
+              <div className="font-mono text-[10px] text-zinc-600 uppercase tracking-wider mb-0.5">
+                Location
               </div>
-              <div className="availability-badge !text-xs w-fit mt-2">
-                <div className="availability-dot !w-1.5 !h-1.5" />
-                Open for Internship
-              </div>
+              <span className="text-zinc-300 text-sm">
+                {PERSONAL_INFO.location}
+              </span>
+            </div>
+            <div className="availability-badge w-fit mt-1">
+              <span className="availability-dot" />
+              Open to Junior QA roles &amp; internships
             </div>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-t border-white/[0.05] pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="text-slate-500 text-sm">
-            © {year} {PERSONAL_INFO.name}. All rights reserved.
-          </p>
-
-          <p className="text-slate-600 text-xs">
-            Built with Next.js 14 · Express · MongoDB · ❤️ Nepal
-          </p>
+        <div className="border-t border-[#222227] pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 font-mono text-[11px] text-zinc-500">
+          <p>© {year} {PERSONAL_INFO.name}. All rights reserved.</p>
+          <p>Next.js 14 · Express · MongoDB</p>
         </div>
       </div>
     </footer>
